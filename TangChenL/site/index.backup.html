@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>唐辰L启动器 · 在安卓上跑 Minecraft Java 版</title>
+<meta name="description" content="唐辰L启动器（TangChen L）自研启动框架，支持多版本、模组下载、自定义控制布局与鸿蒙适配。免费开源，为 Minecraft Java 版而生。">
+<meta name="theme-color" content="#080B10">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // 主题在首帧前生效，避免闪烁
+  (function(){
+    try{
+      var s=localStorage.getItem('tcl-theme');
+      var d=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+      document.documentElement.setAttribute('data-theme', s || d);
+    }catch(e){}
+  })();
+</script>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<nav id="nav">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="唐辰L启动器">唐辰L启动器</a>
+  <div class="nav-links">
+    <a href="#features">特性</a>
+    <a href="#framework">启动框架</a>
+    <a href="#render">渲染</a>
+    <a href="#controls">控制布局</a>
+    <a href="#harmony">鸿蒙适配</a>
+    <a href="#shots">截图</a>
+    <a href="#faq">常见问题</a>
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeBtn" aria-label="切换深浅色">
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="#download">立即下载</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">TangChen L Launcher</div>
+      <h1>在安卓上，<br><span class="grad">跑真正的</span><br>Minecraft Java 版</h1>
+      <p class="lead">唐辰L启动器内置自研启动框架与完整 Java 运行时，支持 1.0 到最新版本、模组与整合包一键安装、可视化控制布局、以及针对鸿蒙设备的 SVE 适配。免费、无广告、持续更新。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#download">下载安装包 · v1.3.4.8</a>
+        <a class="btn btn-ghost" href="#features">了解特性</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>1.0+</b>版本覆盖</div>
+        <div><b>4 种</b>渲染器可选</div>
+        <div><b>arm64</b>原生运行</div>
+        <div><b>免费</b>无广告</div>
+      </div>
+    </div>
+    <div class="phone">
+      <img src="assets/home.png" alt="唐辰L启动器主界面">
+      <div class="hero-badge"><span>●</span> 自研启动框架 · 已就绪</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 特性 ================= -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="eyebrow reveal">Features</div>
+    <h2 class="reveal">它不只是个启动器</h2>
+    <p class="lead reveal" style="margin-bottom:44px">从 Java 运行时到按键布局，全部自己掌控。每一层都为移动端重新设计过。</p>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>自研启动框架</h3>
+        <p>抛开通用模板，使用独立启动内核，从进程创建到参数拼装全流程可控，启动更快、失败可回退。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6v6H9z"/></svg></div>
+        <h3>内置 Java 运行时</h3>
+        <p>Java 8 / 17 / 21 / 25 全内置，自动匹配版本所需。首次启动即释放，无需手动装 JDK。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+        <h3>模组一键安装</h3>
+        <p>接入 CurseForge 与 Modrinth，搜索、筛选、下载、安装一次完成，整合包自动解包部署。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.5"/></svg></div>
+        <h3>可视化控制布局</h3>
+        <p>按钮位置可直接拖动，宽高用滑轨调节，按键码自由填写。改完保存即生效。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+        <h3>多渲染器支持</h3>
+        <p>GL4ES、Zink、VirGL 与可切换的 Vulkan 驱动，按设备 GPU 选择最合适的一条路。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M10 18h4"/></svg></div>
+        <h3>鸿蒙专属适配</h3>
+        <p>针对麒麟平台 SVE 检测异常，提供一键兼容开关，自动注入 JVM 参数避免异常降级。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 深入介绍 ================= -->
+<section class="deep" id="framework">
+  <div class="wrap">
+    <div class="eyebrow reveal">Deep Dive</div>
+    <h2 class="reveal">逐个方面，讲清楚</h2>
+  </div>
+
+  <div class="wrap">
+    <div class="deep-row">
+      <div class="deep-text reveal">
+        <h2>自研启动框架</h2>
+        <p>启动器最核心的一段代码，决定游戏能不能开起来。<b>TangChenLaunch</b> 把整条链路拆成可观测的阶段：读取档案 → 解析版本 → 校验文件 → 生成登录信息 → 选择 Java → 拼装参数 → 拉起进程。</p>
+        <p>每一步都有进度反馈与失败兜底，出问题时不是黑屏，而是明确告诉你卡在哪一环。</p>
+        <ul class="deep-list">
+          <li>内置资源体（agent / wrapper）启动前自动释放并校验</li>
+          <li>JVM 参数可逐版本覆盖，支持自定义 <code>-Xmx</code> 等</li>
+          <li>启动失败自动记录堆栈到日志目录，便于排查</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/splash.png" alt="启动过程界面"></div>
+    </div>
+
+    <div class="deep-row" id="render">
+      <div class="deep-text reveal">
+        <h2>渲染与性能</h2>
+        <p>安卓上没有原生 OpenGL 桌面版，必须做一层转换。唐辰L启动器提供多条渲染路径，并允许单独切换 Vulkan 驱动，让不同 GPU 都能找到可用方案。</p>
+        <p>性能排查也做在设置里：<b>渲染分辨率滑轨</b>可以从 100% 一路降到 40%，像素量按平方下降，是最直接有效的提速开关。</p>
+        <ul class="deep-list">
+          <li>GL4ES / Zink / VirGL / 驱动插件多路径</li>
+          <li>渲染分辨率 40%–100% 可调</li>
+          <li>自动内存分配，也可手动指定上限</li>
+          <li>启动前可打开调试日志，定位卡顿来源</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/settings.png" alt="游戏设置界面"></div>
+    </div>
+
+    <div class="deep-row" id="controls">
+      <div class="deep-text reveal">
+        <h2>控制布局</h2>
+        <p>手机上玩 Java 版，按键就是命。编辑器把画布做成 10×10 网格，屏幕上每个虚拟按钮都能直接拖动改位置，选中后在下方调宽度、高度与按键码。</p>
+        <p>所有改动写回布局 JSON，可随时应用到任意游戏版本，也能导入导出，分享给朋友。</p>
+        <ul class="deep-list">
+          <li>点选 + 拖动摆位，位置以千分比保存</li>
+          <li>宽高滑轨调节，范围 60–620</li>
+          <li>按键码支持组合，逗号分隔多个 keycode</li>
+          <li>新增 / 删除按钮，自动生成唯一 ID</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/controls.png" alt="控制布局编辑器"></div>
+    </div>
+
+    <div class="deep-row" id="harmony">
+      <div class="deep-text reveal">
+        <h2>鸿蒙适配</h2>
+        <p>麒麟芯片在鸿蒙上做 SVE 向量长度检测时会得到 0，JVM 会自行降级处理，过程中可能引发异常与性能抖动。</p>
+        <p>设置里的「鸿蒙社会游玩」开关会一次性把 <code>-XX:+UnlockExperimentalVMOptions</code> 与 <code>-XX:UseSVE=0</code> 写入全局和所有版本的 JVM 参数，让运行时从一开始就走稳定路径。</p>
+        <ul class="deep-list">
+          <li>一键写入，无需手动编辑参数</li>
+          <li>保留你自己添加的其它 JVM 参数</li>
+          <li>反复开关不会堆叠重复项</li>
+          <li>影响版本数量会在提示中显示</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/more.png" alt="账户与插件界面"></div>
+    </div>
+
+    <div class="deep-row">
+      <div class="deep-text reveal">
+        <h2>账户 · 模组 · 插件</h2>
+        <p>支持离线账户与第三方登录服务器（authlib-injector），模组来源覆盖 CurseForge 与 Modrinth，下载进度、失败原因都可见。</p>
+        <p>插件目录对用户开放，第三方补丁放进目录即可被启动流程识别，不需要重新打包。</p>
+        <ul class="deep-list">
+          <li>离线登录 + 第三方鉴权服务器</li>
+          <li>模组 / 整合包 / 资源包 分类下载</li>
+          <li>下载队列带百分比与断点记录</li>
+          <li>插件目录可视化管理，支持删除</li>
+        </ul>
+      </div>
+      <div class="shot reveal"><img src="assets/download.png" alt="模组下载界面"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 截图墙 ================= -->
+<section class="gallery" id="shots">
+  <div class="wrap">
+    <div class="eyebrow reveal">Screenshots</div>
+    <h2 class="reveal">看看它长什么样</h2>
+    <p class="lead reveal" style="margin-bottom:40px">深色与浅色主题都经过重新设计，卡片、描边、强调色统一由同一套调色板驱动。</p>
+    <div class="grid">
+      <figure class="reveal"><img src="assets/home.png" alt="主界面"><figcaption>主界面 · 版本卡片与一键启动</figcaption></figure>
+      <figure class="reveal"><img src="assets/settings.png" alt="游戏设置"><figcaption>游戏设置 · 滑轨与驱动选择</figcaption></figure>
+      <figure class="reveal"><img src="assets/controls.png" alt="控制布局"><figcaption>控制布局 · 网格画布编辑器</figcaption></figure>
+      <figure class="reveal"><img src="assets/download.png" alt="模组下载"><figcaption>模组下载 · 百分比进度</figcaption></figure>
+      <figure class="reveal"><img src="assets/splash.png" alt="启动过程"><figcaption>启动过程 · 分阶段进度</figcaption></figure>
+      <figure class="reveal"><img src="assets/more.png" alt="账户与插件"><figcaption>更多 · 账户与插件管理</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 规格 ================= -->
+<section class="spec" id="spec">
+  <div class="wrap">
+    <div class="eyebrow reveal">Specification</div>
+    <h2 class="reveal">运行环境与规格</h2>
+    <div class="table-wrap reveal" style="margin-top:36px">
+      <table>
+        <tr><th>应用名称</th><td>唐辰L启动器（TangChen L Launcher）</td></tr>
+        <tr><th>当前版本</th><td>1.3.4.8（versionCode 1348）</td></tr>
+        <tr><th>系统要求</th><td>Android 8.0 及以上（minSdk 26，targetSdk 34）</td></tr>
+        <tr><th>处理器架构</th><td>arm64-v8a（64 位原生）</td></tr>
+        <tr><th>Java 运行时</th><td>内置 Java 8 / 17 / 21 / 25，按版本自动匹配</td></tr>
+        <tr><th>渲染后端</th><td>GL4ES · Zink · VirGL · 可切换 Vulkan 驱动</td></tr>
+        <tr><th>游戏版本</th><td>Minecraft Java Edition 1.0 及以后</td></tr>
+        <tr><th>内容来源</th><td>CurseForge · Modrinth</td></tr>
+        <tr><th>主题</th><td>深色 / 浅色，跟随系统或手动切换</td></tr>
+        <tr><th>安装包大小</th><td>约 170 MB（含全部运行时）</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 下载 ================= -->
+<section class="download" id="download">
+  <div class="wrap">
+    <div class="eyebrow reveal">Download</div>
+    <h2 class="reveal" style="margin-bottom:36px">下载与安装</h2>
+    <div class="dl-card reveal">
+      <div>
+        <h2 style="font-size:32px">唐辰L启动器 v1.3.4.8</h2>
+        <p>Android 8.0+ · arm64-v8a · 约 170 MB · 免费无广告<br>安装包已内置全部运行时，装完即可启动游戏，无需再下载 JDK。</p>
+        <div class="dl-actions">
+          <a class="btn btn-primary" href="download/TangChenL-Launcher.apk" download>下载 APK</a>
+          <a class="btn btn-ghost" href="#spec">查看规格</a>
+        </div>
+        <div class="hash">建议校验：下载后比对文件大小与来源，安装包仅从官方渠道获取。</div>
+      </div>
+      <div>
+        <div class="dl-facts">
+          <div class="fact"><b>1.3.4.8</b><span>当前版本</span></div>
+          <div class="fact"><b>170 MB</b><span>安装包</span></div>
+          <div class="fact"><b>Android 8.0+</b><span>最低系统</span></div>
+          <div class="fact"><b>arm64-v8a</b><span>架构</span></div>
+        </div>
+        <div class="hash">安装前请在系统设置中允许「安装未知来源应用」。若已安装其他签名版本，需先卸载再安装。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="eyebrow reveal">FAQ</div>
+    <h2 class="reveal" style="margin-bottom:36px">常见问题</h2>
+    <details class="reveal"><summary>需要自己安装 Java 吗？</summary><p>不需要。安装包内已包含 Java 8 / 17 / 21 / 25 四套运行时，首次启动会自动释放到应用私有目录，并按游戏版本自动选择。</p></details>
+    <details class="reveal"><summary>游戏很卡怎么办？</summary><p>优先在「游戏设置 → 渲染分辨率」把比例降到 70% 或 50%，这是最有效的提速手段。其次检查 Vulkan 驱动是否与你的 GPU 匹配（Adreno 才用 freedreno，麒麟/Mali 应选系统驱动），必要时更换渲染器。</p></details>
+    <details class="reveal"><summary>为什么鸿蒙设备要开「鸿蒙社会游玩」？</summary><p>麒麟平台在检测 SVE 向量长度时会返回 0，JVM 会进行降级处理并可能引发异常。开启该选项后会自动注入 <code>-XX:UseSVE=0</code>，让运行时直接跳过 SVE 路径。</p></details>
+    <details class="reveal"><summary>支持哪些游戏版本？</summary><p>Minecraft Java Edition 1.0 及之后版本，包含 Forge、Fabric、NeoForge 等加载器。老版本会使用对应的 Java 8 运行时。</p></details>
+    <details class="reveal"><summary>怎么自定义按键布局？</summary><p>设置 → 游戏与工具 → 控制布局 → 编辑。画布上可直接拖动按钮，下方用滑轨调宽高，按键码按 keycode 填写，保存后应用到任意版本。</p></details>
+    <details class="reveal"><summary>存档会丢吗？</summary><p>存档保存在设备存储中，卸载应用或清除数据会丢失。建议定期把世界文件夹备份到其它目录。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="assets/logo.png" alt="">唐辰L启动器</div>
+        <p style="margin-top:10px;max-width:34ch">为 Minecraft Java 版打造的安卓启动器，自研启动框架，免费无广告。</p>
+      </div>
+      <div class="foot-links">
+        <a href="#features">特性</a>
+        <a href="#framework">启动框架</a>
+        <a href="#render">渲染</a>
+        <a href="#controls">控制布局</a>
+        <a href="#download">下载</a>
+        <a href="#faq">常见问题</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 唐辰L启动器 · 保留所有权利</span>
+      <span>与 Mojang Studios、Microsoft 无关联；Minecraft 为其权利人商标。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

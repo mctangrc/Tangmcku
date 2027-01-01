@@ -1,0 +1,42 @@
+{
+  "_说明": "url 留空则使用相对路径 download/<file>（整站上传即可用）；填绝对地址则优先使用它（GitHub Releases / 对象存储 / CDN）",
+  "baseUrl": "",
+  "items": [
+    {
+      "key": "android",
+      "name": "Android 安装包",
+      "file": "TangChenL-Android.apk",
+      "size": 169713468,
+      "sha256": "16e6621d8e88de6497f10bd5fd26f690b1d1fa06812290d8ec56358dbb072434",
+      "url": "",
+      "mirrors": []
+    },
+    {
+      "key": "win-setup",
+      "name": "Windows 安装版",
+      "file": "TangChenL-Setup-1.0.0.exe",
+      "size": 363666,
+      "sha256": "7298bc0efdd884755857a49943fd40c99b1225c305eac3fa42d3a09658c20808",
+      "url": "",
+      "mirrors": []
+    },
+    {
+      "key": "win-x64",
+      "name": "Windows 绿色版 64 位",
+      "file": "TangChenL-x64.exe",
+      "size": 212480,
+      "sha256": "ca1071923896a85c1043f51cc5032205cb1ce3b311acc2305aa6339f3b399b35",
+      "url": "",
+      "mirrors": []
+    },
+    {
+      "key": "win-x86",
+      "name": "Windows 绿色版 32 位",
+      "file": "TangChenL-x86.exe",
+      "size": 216064,
+      "sha256": "e8d24de253f7984b744e48bb314e69421f18f8ff81803464600c6cd0cbd40664",
+      "url": "",
+      "mirrors": []
+    }
+  ]
+}

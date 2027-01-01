@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="唐辰L">
+<meta name="theme-color" content="#080B10">
+<title>唐辰L 控制台</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#070A0E; --surface:#111721; --surface2:#161E29; --border:#212C3B;
+  --text:#EEF3F9; --text2:#C2D0DE; --muted:#8799AC; --dim:#5F7183;
+  --accent:#3DDC84; --accent2:#14B866; --danger:#FF6B6B;
+  --safe-t:env(safe-area-inset-top); --safe-b:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:-apple-system,"PingFang SC","Helvetica Neue",system-ui,sans-serif;
+  padding-bottom:calc(76px + var(--safe-b));
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  padding:calc(var(--safe-t) + 18px) 18px 14px;
+  position:sticky;top:0;z-index:10;
+  background:rgba(7,10,14,.82);backdrop-filter:blur(20px);
+  border-bottom:1rpx solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:30px;height:30px;border-radius:9px}
+.brand b{font-size:16px;letter-spacing:-.01em}
+.brand span{font-size:11px;color:var(--dim);margin-left:auto}
+h2{font-size:20px;margin:0 0 4px;letter-spacing:-.02em}
+.sub{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+main{padding:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px}
+.row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.row:last-child{border-bottom:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{
+  font-size:11px;padding:4px 9px;border-radius:8px;
+  background:rgba(61,220,132,.12);color:var(--accent);font-weight:600;white-space:nowrap;
+}
+.btn{
+  display:block;width:100%;padding:13px;border-radius:12px;border:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04120A;
+  font-size:14.5px;font-weight:700;text-align:center;text-decoration:none;
+}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+input[type=search]{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text);font-size:15px;margin-bottom:10px;
+  -webkit-appearance:none;
+}
+input[type=search]::placeholder{color:var(--dim)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{
+  flex:1;padding:10px;border-radius:11px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;
+}
+.tabs button.on{background:var(--surface2);color:var(--accent);border-color:var(--accent)}
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;
+  padding:8px 8px calc(8px + var(--safe-b));
+  background:rgba(7,10,14,.9);backdrop-filter:blur(20px);border-top:1px solid var(--border);
+}
+nav a{
+  flex:1;text-align:center;padding:8px 4px;color:var(--dim);
+  font-size:11px;text-decoration:none;border-radius:10px;
+}
+nav a.on{color:var(--accent)}
+nav a i{display:block;font-size:18px;font-style:normal;margin-bottom:2px}
+.page{display:none}
+.page.on{display:block}
+.empty{text-align:center;color:var(--dim);font-size:13px;padding:34px 10px}
+.note{
+  font-size:12px;color:var(--muted);line-height:1.75;
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:14px;
+}
+.note b{color:var(--text)}
+.banner{
+  background:linear-gradient(135deg,rgba(61,220,132,.14),rgba(74,160,255,.1));
+  border:1px solid rgba(61,220,132,.35);border-radius:14px;padding:14px;margin-bottom:16px;
+}
+.banner b{color:var(--accent)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#000;padding:2px 6px;border-radius:5px;color:var(--accent)}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="icon-192.png" alt="">
+    <b>唐辰L 控制台</b>
+    <span id="net">·</span>
+  </div>
+</header>
+
+<main>
+  <!-- 版本 -->
+  <section class="page on" id="p-games">
+    <div class="banner">
+      <b>iOS 说明</b><br>
+      iOS 不允许运行 Java 虚拟机，本控制台用于<b>查看版本、挑选模组、查阅参数</b>，
+      实际启动游戏需要一个支持 JVM 的侧载环境（见「指南」）。
+    </div>
+    <h2>官方版本</h2>
+    <p class="sub">来自 Mojang 官方清单</p>
+    <div class="card" id="versions"><div class="empty"><span class="spin"></span> 正在获取版本列表…</div></div>
+  </section>
+
+  <!-- 模组 -->
+  <section class="page" id="p-mods">
+    <h2>模组搜索</h2>
+    <p class="sub">Modrinth 公开源</p>
+    <input type="search" id="q" placeholder="搜索模组，例如 sodium / jei">
+    <div class="tabs">
+      <button class="on" data-type="mod">模组</button>
+      <button data-type="resourcepack">资源包</button>
+      <button data-type="shader">光影</button>
+    </div>
+    <div class="card" id="mods"><div class="empty">输入关键词后按回车</div></div>
+  </section>
+
+  <!-- 指南 -->
+  <section class="page" id="p-guide">
+    <h2>在 iOS 上玩的三种可能</h2>
+    <p class="sub">按可行性排序</p>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="row"><div class="t"><b>① 侧载 PojavLauncher iOS</b><small>唯一能真正跑起来的路</small></div><span class="pill">可行</span></div>
+      <div class="note" style="margin-top:10px">
+        需要：<b>macOS + Xcode</b> 编译，或用 AltStore / Sideloadly 自签安装。<br>
+        核心限制：<b>必须开启 JIT</b>（调试权限），否则帧率个位数。<br>
+        许可证：GPLv3，二次分发需开源。<br>
+        我们不直接提供 IPA——编译需要 Apple 工具链与签名证书。
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="row"><div class="t"><b>② 远程串流</b><small>电脑跑游戏，iPhone 当屏幕</small></div><span class="pill">最稳</span></div>
+      <div class="note" style="margin-top:10px">
+        Windows 上装我们的启动器启动游戏，再用 <b>Moonlight / Steam Link / Parsec</b>
+        串流到 iPhone。画质与帧率取决于网络，但兼容 100% 的模组与整合包。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row"><div class="t"><b>③ 云游戏</b><small>租用带 GPU 的云主机</small></div><span class="pill">省事</span></div>
+      <div class="note" style="margin-top:10px">
+        在云 Windows 上跑我们的启动器，用浏览器或客户端远程连接。
+        适合不想折腾本地环境的人。
+      </div>
+    </div>
+  </section>
+
+  <!-- 参数 -->
+  <section class="page" id="p-jvm">
+    <h2>启动参数速查</h2>
+    <p class="sub">与桌面版一致的调优建议</p>
+    <div class="card">
+      <div class="row"><div class="t"><b>基础参数</b><small>大多数情况够用</small></div></div>
+      <div class="note">
+        <code>-Xmx4096M -Xms512M -XX:+UseG1GC</code><br>
+        内存按物理内存的 40–50% 给，别超过机器上限。
+      </div>
+      <div class="row" style="margin-top:14px"><div class="t"><b>低配机器</b><small>老设备 / 小内存</small></div></div>
+      <div class="note">
+        <code>-Xmx2048M -XX:+UseSerialGC -XX:TieredStopAtLevel=1</code>
+      </div>
+      <div class="row" style="margin-top:14px"><div class="t"><b>模组较多</b><small>50+ 模组</small></div></div>
+      <div class="note">
+        <code>-Xmx6144M -XX:+UseG1GC -XX:MaxGCPauseMillis=50</code>
+      </div>
+      <div class="row" style="margin-top:14px"><div class="t"><b>Forge 1.20.1</b><small>新版加载器</small></div></div>
+      <div class="note">
+        需要 <b>Java 17</b>；启动目标 <code>--launchTarget forgeclient</code>，主类
+        <code>cpw.mods.bootstraplauncher.BootstrapLauncher</code>。
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <a href="#" class="on" data-page="games"><i>🎮</i>版本</a>
+  <a href="#" data-page="mods"><i>📦</i>模组</a>
+  <a href="#" data-page="guide"><i>🧭</i>指南</a>
+  <a href="#" data-page="jvm"><i>⚙️</i>参数</a>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* ---------- 页面切换 ---------- */
+$$('nav a').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  $$('nav a').forEach(x => x.classList.remove('on'));
+  a.classList.add('on');
+  $$('.page').forEach(p => p.classList.remove('on'));
+  $('#p-' + a.dataset.page).classList.add('on');
+  window.scrollTo({ top: 0 });
+}));
+
+/* ---------- 在线状态 ---------- */
+function netBadge() {
+  $('#net').textContent = navigator.onLine ? '在线' : '离线';
+  $('#net').style.color = navigator.onLine ? 'var(--accent)' : 'var(--danger)';
+}
+addEventListener('online', netBadge);
+addEventListener('offline', netBadge);
+netBadge();
+
+/* ---------- 官方版本列表 ---------- */
+const CACHE_V = 'tcl-versions';
+async function loadVersions() {
+  const box = $('#versions');
+  try {
+    let text = null;
+    try {
+      const r = await fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json', { cache: 'no-store' });
+      text = await r.text();
+      localStorage.setItem(CACHE_V, text);
+    } catch (e) {
+      text = localStorage.getItem(CACHE_V);
+      if (!text) throw e;
+    }
+    const data = JSON.parse(text);
+    const latest = data.latest || {};
+    const releases = (data.versions || []).filter(v => v.type === 'release').slice(0, 12);
+    box.innerHTML =
+      `<div class="row"><div class="t"><b>最新正式版</b><small>${latest.release || '—'}</small></div><span class="pill">release</span></div>` +
+      releases.map(v => `
+        <div class="row">
+          <div class="t"><b>${v.id}</b><small>${(v.releaseTime || '').slice(0, 10)}</small></div>
+          <span class="pill">${v.type}</span>
+        </div>`).join('');
+  } catch (e) {
+    box.innerHTML = `<div class="empty">获取失败：${e.message}<br>（离线时显示上次缓存）</div>`;
+  }
+}
+loadVersions();
+
+/* ---------- Modrinth 搜索 ---------- */
+let type = 'mod';
+$$('.tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('.tabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  type = b.dataset.type;
+  if ($('#q').value.trim()) search();
+}));
+
+async function search() {
+  const q = $('#q').value.trim();
+  const box = $('#mods');
+  if (!q) { box.innerHTML = '<div class="empty">输入关键词后按回车</div>'; return; }
+  box.innerHTML = '<div class="empty"><span class="spin"></span> 搜索中…</div>';
+  try {
+    const facets = encodeURIComponent(JSON.stringify([["project_type:" + type]]));
+    const url = `https://api.modrinth.com/v2/search?limit=10&index=relevance&query=${encodeURIComponent(q)}&facets=${facets}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    const hits = data.hits || [];
+    if (!hits.length) { box.innerHTML = '<div class="empty">没有结果</div>'; return; }
+    box.innerHTML = hits.map(p => `
+      <div class="row">
+        <div class="t">
+          <b>${esc(p.title)}</b>
+          <small>${esc((p.description || '').slice(0, 60))} · ↓ ${fmt(p.downloads)}</small>
+        </div>
+        <a class="pill" href="https://modrinth.com/${type === 'mod' ? 'mod' : type}/${p.slug}"
+           target="_blank" rel="noopener" style="text-decoration:none">打开</a>
+      </div>`).join('');
+  } catch (e) {
+    box.innerHTML = `<div class="empty">搜索失败：${e.message}</div>`;
+  }
+}
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function fmt(n) { n = n || 0; return n >= 1e8 ? (n / 1e8).toFixed(1) + '亿' : n >= 1e4 ? (n / 1e4).toFixed(1) + '万' : n; }
+
+/* ---------- Service Worker ---------- */
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

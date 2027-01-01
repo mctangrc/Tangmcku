@@ -1,0 +1,25 @@
+# 发布用二进制统一放在 GitHub Releases，不进入 Git 历史
+*.apk
+*.exe
+*.jar
+*.zip
+*.dmg
+*.msi
+*.so
+*.dll
+
+# 签名与本地凭据
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+
+# 构建输出与系统文件
+build/
+out/
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
